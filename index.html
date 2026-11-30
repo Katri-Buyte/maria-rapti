@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ένας χώρος για να είστε ο εαυτός σας. Γνωρίστε την προσέγγιση της Μαρίας και βρείτε πληροφορίες επικοινωνίας.">
+  <!-- Temporary: keeps the unfinished site out of Google. Remove at launch. -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f7f8f3">
+  <script>
+    (() => {
+      let preference;
+      try { preference = localStorage.getItem('maria-theme'); } catch {}
+      document.documentElement.dataset.theme = ['light', 'dark'].includes(preference) ? preference : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    })();
+  </script>
+  <title>Ράπτη Μαρία Αγγελική | Ψυχολόγος</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="backend.js" defer></script>
+  <script src="appointments.js" defer></script>
+  <script src="contact.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Μετάβαση στο περιεχόμενο</a>
+
+  <header class="header">
+    <a href="#" class="brand" aria-label="Ράπτη Μαρία Αγγελική — Αρχική"><span class="brand-watermark"><img src="assets/logo-original.png" alt="Rapti Maria Aggeliki — Psychologist"></span></a>
+    <nav aria-label="Κύρια πλοήγηση" data-nav>
+      <a href="#approach" data-i18n="navApproach">Προσέγγιση</a>
+      <a href="#support" data-i18n="navSupport">Υποστήριξη</a>
+      <a href="#faq" data-i18n="faqNav">Απορίες</a>
+      <a href="#contact" data-i18n="navContact">Επικοινωνία</a>
+    </nav>
+    <div class="languages" role="group" aria-label="Γλώσσα / Language">
+      <button type="button" data-lang="el" lang="el" aria-label="Ελληνικά" aria-pressed="true">ΕΛ</button>
+      <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+    </div>
+    <button class="theme-toggle" type="button" aria-label="Σκοτεινή εμφάνιση" aria-pressed="false" title="Σκοτεινή εμφάνιση"><svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4 8.3 8.3 0 1 0 20 14.2Z"/></svg><svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+    <a class="book-button" href="#appointments" data-i18n="appointmentNav">Ραντεβού</a>
+  </header>
+  <main id="main"><div class="opening">
+  
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title" data-i18n="heroTitle">Χώρος για εσάς.</h1>
+        <p data-i18n="heroText">Κάθε διαδρομή ξεκινά με μια συζήτηση. Με χώρο για όσα νιώθετε και χρόνο για όσα χρειάζεστε.</p>
+        <div class="hero-actions"><a class="button primary" href="#appointments" data-i18n="chooseTime">Βρείτε μια ώρα</a><a class="text-link" href="#approach" data-i18n="navApproach">Προσέγγιση</a></div>
+      </div>
+      <div class="hero-image"><img src="assets/therapy-chairs.png" alt="" width="1536" height="1024" fetchpriority="high"></div>
+    </section>
+
+  </div>
+  <div class="page-content"><div class="section-shortcuts wrap"><a href="#about"><span class="" data-extra="aboutLink">Η Μαρία</span></a><a href="#first-session"><span class="" data-extra="firstLink">Πρώτη συνάντηση</span></a><a href="#session-details"><span class="" data-extra="detailsLink">Πρακτικά</span></a><a href="#office"><span class="" data-extra="officeLink">Ο χώρος</span></a><a href="#articles"><span class="" data-extra="articlesLink">Άρθρα</span></a><a href="#accessibility"><span class="" data-extra="accessLink">Αναγνωσιμότητα</span></a></div>
+    <section class="getting-started wrap" aria-labelledby="steps-title">
+      <h2 id="steps-title" data-i18n="stepsTitle">Το πρώτο βήμα, απλά.</h2>
+      <div class="steps-grid">
+        <article><span class="step-number">01</span><div><h3 data-i18n="step1Title">Επιλέξτε χρόνο</h3><p data-i18n="step1Text">Δείτε το ημερολόγιο και στείλτε αίτημα για την ώρα που σας εξυπηρετεί.</p></div></article>
+        <article><span class="step-number">02</span><div><h3 data-i18n="step2Title">Επικοινωνήστε</h3><p data-i18n="step2Text">Το αίτημά σας χρειάζεται επιβεβαίωση. Θα λάβετε απάντηση με email.</p></div></article>
+        <article><span class="step-number">03</span><div><h3 data-i18n="step3Title">Συζητήστε το επόμενο βήμα</h3><p data-i18n="step3Text">Ρωτήστε για τον τρόπο, τη διάρκεια και το κόστος της πρώτης συνάντησης.</p></div></article>
+      </div>
+    </section>
+    <section class="approach wrap" id="approach" aria-labelledby="approach-title">
+      <div class="section-label"><span data-i18n="approachLabel">Η προσέγγιση</span></div>
+      <div class="approach-grid"><div class="identity"><div class="full-logo"><img src="assets/logo-original.png" alt="Rapti Maria Aggeliki — Psychologist"></div><p data-i18n="identityText">Δύο θέσεις. Ένας χώρος για εσάς.</p></div><div>
+      <h2 id="approach-title" data-i18n="approachTitle">Με τον δικό σας ρυθμό.</h2>
+      <p class="intro" data-i18n="approachText">Μια συζήτηση μπορεί να δώσει χώρο στις σκέψεις, στα συναισθήματα και στις ανάγκες σας. Η προσέγγιση ξεκινά με την προσεκτική ακρόαση και τον σεβασμό στη μοναδικότητα κάθε ανθρώπου, χωρίς βιασύνη και χωρίς κριτική.</p>
+      <p class="profile-note"><span data-name>Μαρία</span> <span data-surname>[Επώνυμο]</span><span class="separator"> / </span><span data-i18n="profileNote">Το βιογραφικό και οι σπουδές θα προστεθούν σύντομα.</span></p>
+      </div></div>
+    </section>
+<section class="extra-section wrap" id="about"><h2 class="" data-extra="aboutTitle">Γνωρίστε τη Μαρία.</h2><div class="extra-split"><div class="photo-placeholder"><p class="" data-extra="portrait">Προσθέστε εδώ ένα πορτρέτο της Μαρίας.</p></div><div><h3 class="" data-extra="profileName">Ράπτη Μαρία Αγγελική</h3><p class="content-placeholder" data-extra="bio">Προσθέστε εδώ το προσωπικό βιογραφικό και την επαγγελματική εμπειρία.</p><p class="content-placeholder" data-extra="qualifications">Προσθέστε εδώ επιβεβαιωμένες σπουδές, άδεια άσκησης και επιμορφώσεις.</p><p class="content-placeholder" data-extra="method">Προσθέστε εδώ τη θεραπευτική προσέγγιση και σε ποιους απευθύνονται οι υπηρεσίες.</p></div></div></section><section class="extra-section wrap" id="first-session"><h2 class="" data-extra="firstTitle">Η πρώτη σας συνάντηση.</h2><p class="" data-extra="firstIntro">Μερικά σημεία που μπορείτε να συζητήσετε πριν ξεκινήσετε.</p><div class="extra-cards"><article><h3 class="" data-extra="expect">Τι να περιμένετε</h3><p class="content-placeholder" data-extra="expectText">Προσθέστε εδώ πώς γίνεται η πρώτη συνάντηση και τι περιλαμβάνει.</p></article><article><h3 class="" data-extra="prepare">Πριν τη συνάντηση</h3><p class="" data-extra="prepareText">Μπορείτε να σημειώσετε τις ερωτήσεις σας για τον τρόπο συνεργασίας, την εμπιστευτικότητα και τα πρακτικά θέματα.</p></article><article><h3 class="" data-extra="next">Το επόμενο βήμα</h3><p class="content-placeholder" data-extra="nextText">Προσθέστε εδώ πώς συζητούνται οι στόχοι και η συνέχεια των συναντήσεων.</p></article></div></section><section class="extra-section wrap" id="session-details"><h2 class="" data-extra="detailsTitle">Πρακτικά, με σαφήνεια.</h2><dl class="session-details"><div><dt class="" data-extra="durationInfo">Διάρκεια</dt><dd class="content-placeholder" data-extra="durationInfoValue">Προσθέστε εδώ τη διάρκεια της συνεδρίας.</dd></div><div><dt class="" data-extra="fees">Αμοιβή</dt><dd class="content-placeholder" data-extra="feesValue">Προσθέστε εδώ την αμοιβή και τους τρόπους πληρωμής.</dd></div><div><dt class="" data-extra="formats">Τρόπος συνάντησης</dt><dd class="content-placeholder" data-extra="formatsValue">Προσθέστε εδώ τις διαθέσιμες δια ζώσης και διαδικτυακές επιλογές.</dd></div><div><dt class="" data-extra="cancellation">Αλλαγές & ακυρώσεις</dt><dd class="content-placeholder" data-extra="cancellationValue">Προσθέστε εδώ την πολιτική αλλαγών και ακυρώσεων.</dd></div></dl></section>    <section class="support wrap" id="support" aria-label="Υποστήριξη" data-support>
+      <div class="section-label"><span data-i18n="supportLabel">Υποστήριξη</span></div>
+      <div class="support-grid">
+        <article><h3 data-i18n="support1Title">Άγχος & καθημερινότητα</h3><p data-i18n="support1Text">Χώρος για να μιλήσετε για όσα σας πιέζουν, να αναγνωρίσετε τις ανάγκες σας και να εξερευνήσετε τη σχέση σας με τις απαιτήσεις της καθημερινότητας.</p></article>
+        <article><h3 data-i18n="support2Title">Σχέσεις & όρια</h3><p data-i18n="support2Text">Διερεύνηση των σχέσεων, της επικοινωνίας και των προσωπικών σας ορίων, με προσοχή σε όσα χρειάζεστε στη σύνδεσή σας με τους άλλους.</p></article>
+        <article><h3 data-i18n="support3Title">Αλλαγές & αυτογνωσία</h3><p data-i18n="support3Text">Χώρος για τις μεταβάσεις, τα ερωτήματα και τις επιλογές σας. Μια ευκαιρία να γνωρίσετε καλύτερα τον εαυτό σας και όσα έχουν σημασία για εσάς.</p></article>
+      </div>
+    </section>
+    <div class="booking-band"><section class="appointments wrap" id="appointments" aria-labelledby="appointments-title"></section></div>
+<section class="extra-section wrap" id="calendar-file"><h2 class="" data-extra="exportTitle">Το ραντεβού στο ημερολόγιό σας.</h2><p class="" data-extra="exportHelp">Μετά την προσωπική επιβεβαίωση από τη Μαρία, συμπληρώστε τα συμφωνημένα στοιχεία για λήψη αρχείου ημερολογίου (.ics). Εισάγεται σε Google Calendar, Outlook και Apple Calendar. Δεν στέλνει αίτημα ούτε επιβεβαιώνει ραντεβού.</p><form id="calendar-export" class="export-form"><div class="export-fields"><label for="confirmed-date"><span class="" data-extra="confirmed-date">Ημερομηνία</span><input id="confirmed-date" type="date" required ></label><label for="confirmed-time"><span class="" data-extra="confirmed-time">Ώρα Ελλάδας</span><input id="confirmed-time" type="time" required ></label><label for="confirmed-duration"><span class="" data-extra="confirmed-duration">Συμφωνημένη διάρκεια (λεπτά)</span><input id="confirmed-duration" type="number" required min="1" max="480" step="1"></label></div><label class="confirm-check"><input type="checkbox" required><span class="" data-extra="confirmedCheck">Έχω ήδη λάβει προσωπική επιβεβαίωση για αυτά τα στοιχεία.</span></label><button type="submit" class="button"><span class="" data-extra="downloadCalendar">Λήψη αρχείου ημερολογίου</span></button><p id="export-status" role="status"></p></form></section>    <section class="faq wrap" id="faq" aria-labelledby="faq-title">
+      <div class="faq-heading"><span class="section-kicker" data-i18n="faqNav">Απορίες</span><h2 id="faq-title" data-i18n="faqTitle">Πριν ξεκινήσουμε.</h2><p data-i18n="faqIntro">Μερικές απαντήσεις για να κάνετε το επόμενο βήμα με περισσότερη σαφήνεια.</p><a class="text-link" href="#contact" data-i18n="faqMore">Έχετε άλλη ερώτηση;</a></div>
+      <div class="faq-list">
+        <details><summary data-i18n="faq1Title">Η επιλογή ώρας επιβεβαιώνει το ραντεβού;</summary><p data-i18n="faq1Text">Όχι ακόμη. Το αίτημά σας αποστέλλεται και η ώρα κρατείται προσωρινά για εσάς. Το ραντεβού ισχύει μόνο όταν λάβετε επιβεβαίωση με email.</p></details>
+        <details><summary data-i18n="faq2Title">Μπορώ να επιλέξω διαδικτυακή συνάντηση;</summary><p data-i18n="faq2Text">Μπορείτε να δηλώσετε διαδικτυακή ή δια ζώσης συνάντηση ως προτίμηση. Ο τρόπος και η διαθεσιμότητα συμφωνούνται απευθείας με τη Μαρία.</p></details>
+        <details><summary data-i18n="faq3Title">Ποια είναι η διάρκεια και το κόστος;</summary><p data-i18n="faq3Text">Το ημερολόγιο εμφανίζει ενδεικτικές επιλογές 60 λεπτών. Η πραγματική διάρκεια και η αμοιβή θα διευκρινιστούν πριν από την επιβεβαίωση της συνάντησης.</p></details>
+        <details><summary data-i18n="faq4Title">Πώς αλλάζω ή ακυρώνω το αίτημά μου;</summary><p data-i18n="faq4Text">Στείλτε ένα μήνυμα από τη φόρμα επικοινωνίας ή απαντήστε στο email που λάβατε. Η ώρα ελευθερώνεται μόλις γίνει η αλλαγή.</p></details>
+      </div>
+    </section>
+<section class="extra-section wrap" id="office"><h2 class="" data-extra="officeTitle">Ο χώρος μας.</h2><div class="extra-split"><div class="photo-placeholder landscape"><p class="" data-extra="officePhoto">Προσθέστε εδώ φωτογραφίες του γραφείου.</p></div><div><p class="content-placeholder" data-extra="directions">Προσθέστε εδώ διεύθυνση, οδηγίες πρόσβασης και σύνδεσμο χάρτη.</p><p class="content-placeholder" data-extra="access">Προσθέστε εδώ πληροφορίες για πρόσβαση χωρίς σκαλοπάτια, όροφο και ανελκυστήρα.</p><p class="content-placeholder" data-extra="parking">Προσθέστε εδώ πληροφορίες για στάθμευση και μέσα μεταφοράς.</p></div></div></section><section class="extra-section wrap" id="articles"><h2 class="" data-extra="articlesTitle">Χώρος για σκέψη.</h2><p class="" data-extra="articlesIntro">Εδώ θα προστεθούν σύντομα άρθρα, με την επιμέλεια της Μαρίας.</p><div class="extra-cards"><article><h3 class="" data-extra="article1">Άρθρο 1</h3><p class="content-placeholder" data-extra="articleBody1">Προσθέστε εδώ τίτλο, σύντομη εισαγωγή και το πλήρες άρθρο στα ελληνικά και στα αγγλικά.</p></article><article><h3 class="" data-extra="article2">Άρθρο 2</h3><p class="content-placeholder" data-extra="articleBody2">Προσθέστε εδώ τίτλο, σύντομη εισαγωγή και το πλήρες άρθρο στα ελληνικά και στα αγγλικά.</p></article><article><h3 class="" data-extra="article3">Άρθρο 3</h3><p class="content-placeholder" data-extra="articleBody3">Προσθέστε εδώ τίτλο, σύντομη εισαγωγή και το πλήρες άρθρο στα ελληνικά και στα αγγλικά.</p></article></div></section><section class="extra-section wrap" id="privacy"><h2 class="" data-extra="privacyTitle">Τα στοιχεία σας.</h2><p class="" data-extra="privacyActual">Όταν στέλνετε αίτημα ραντεβού ή μήνυμα, τα στοιχεία που συμπληρώνετε (όνομα, ηλικία, email, τηλέφωνο, σημείωση) αποθηκεύονται σε ασφαλή βάση δεδομένων στην ΕΕ. Τα βλέπει μόνο όποιος διαχειρίζεται τα ραντεβού, για να σας απαντήσει. Ο ιστότοπος δεν χρησιμοποιεί analytics ή cookies παρακολούθησης.</p><p class="" data-extra="privacySensitive">Μην συμπεριλαμβάνετε ιατρικό ιστορικό ή ευαίσθητες προσωπικές πληροφορίες. Μπορείτε να ζητήσετε τη διαγραφή των στοιχείων σας οποιαδήποτε στιγμή.</p><p class="content-placeholder" data-extra="privacyPending">Προσθέστε εδώ την πλήρη ενημέρωση απορρήτου: υπεύθυνο επεξεργασίας, χρόνο διατήρησης των στοιχείων και τρόπο επικοινωνίας για θέματα δεδομένων.</p></section><section class="extra-section wrap" id="accessibility"><h2 class="" data-extra="accessTitle">Διαβάστε με άνεση.</h2><div class="access-controls"><button type="button" id="large-text" aria-pressed="false"><span class="" data-extra="largeText">Μεγαλύτερα γράμματα</span></button><button type="button" id="reduce-motion" aria-pressed="false"><span class="" data-extra="reduceMotion">Περιορισμός κίνησης</span></button></div></section>    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact-grid">
+        <div><h2 id="contact-title" data-i18n="contactTitle">Το πρώτο βήμα μπορεί να είναι μια συζήτηση.</h2><p data-i18n="contactText">Για πληροφορίες ή για να συζητήσουμε ένα πρώτο ραντεβού, μπορείτε να επικοινωνήσετε μαζί μου.</p></div>
+        <div class="contact-details">
+          <div><span class="contact-label">Email</span><span data-contact="email"></span></div>
+          <div><span class="contact-label" data-i18n="phone">Τηλέφωνο</span><span data-contact="phone"></span></div>
+          <div><span class="contact-label" data-i18n="office">Χώρος συναντήσεων</span><span data-contact="address"></span></div>
+          <p class="contact-note" data-pending data-i18n="pending">Τα στοιχεία επικοινωνίας θα προστεθούν σύντομα.</p>
+        </div>
+      </div>
+      <div class="wrap" id="contact-form-root"></div>
+    </section>
+  </div>
+  </main><footer class="wrap footer"><a class="brand" href="#"><span class="brand-watermark"><img src="assets/logo-original.png" alt="Rapti Maria Aggeliki — Psychologist"></span></a><p><span>© <span id="year"></span> </span><span data-name>Μαρία</span><span class="footer-line" data-i18n="footer">Με χώρο για εσάς.</span></p><a href="#main" data-i18n="top">Επιστροφή στην αρχή</a></footer>
+  <noscript><p class="wrap">Η ελληνική σελίδα είναι διαθέσιμη. Ενεργοποιήστε τη JavaScript για αγγλικά και στοιχεία επικοινωνίας. / Enable JavaScript for English and contact details.</p></noscript>
+</body>
+</html>
+
+
