@@ -67,7 +67,7 @@
   // ---- State ----
   const STATUS = { pending: 'Σε αναμονή', confirmed: 'Επιβεβαιωμένο', declined: 'Απορρίφθηκε', cancelled: 'Ακυρώθηκε' };
   const FORMAT = { office: 'Στον χώρο', online: 'Διαδικτυακά' };
-  const TITLES = { bookings: 'Ραντεβού', messages: 'Μηνύματα', availability: 'Διαθεσιμότητα' };
+  const TITLES = { bookings: 'Ραντεβού', calendar: 'Ημερολόγιο', messages: 'Μηνύματα', availability: 'Διαθεσιμότητα' };
   const TABS = {
     bookings: [['pending', 'Σε αναμονή'], ['upcoming', 'Επόμενα'], ['archive', 'Αρχείο']],
     messages: [['inbox', 'Εισερχόμενα'], ['archive', 'Αρχείο']]
@@ -82,6 +82,7 @@
   function route() {
     const [view, tab] = location.hash.replace(/^#/, '').split('/');
     const safeView = TITLES[view] ? view : 'bookings';
+    if (safeView === 'calendar') return { view: safeView, tab: /^\d{4}-(0[1-9]|1[0-2])$/.test(tab || '') ? tab : todayAthens().slice(0, 7) };
     const tabs = TABS[safeView];
     return { view: safeView, tab: tabs ? (tabs.some(x => x[0] === tab) ? tab : tabs[0][0]) : '' };
   }
@@ -130,12 +131,12 @@
     app.innerHTML = `<div class="shell" data-collapsed="${collapsed}">
       <aside class="sidebar">
         <div class="side-brand">Μαρία Ράπτη<span>Διαχείριση</span></div>
-        <nav aria-label="Ενότητες">${link('bookings', pending)}${link('messages', unread)}${link('availability', 0)}</nav>
+        <nav aria-label="Ενότητες">${link('bookings', pending)}${link('calendar', 0)}${link('messages', unread)}${link('availability', 0)}</nav>
         <div class="side-foot"><span class="who">${esc(session.email)}</span><a href="../" target="_blank" rel="noopener">Προβολή ιστότοπου</a><button type="button" class="btn" data-act="logout">Αποσύνδεση</button></div>
       </aside>
       <main class="main">
         <header class="page-head"><button type="button" class="icon-btn" data-act="sidebar" aria-label="${collapsed ? 'Εμφάνιση μενού' : 'Απόκρυψη μενού'}" aria-expanded="${!collapsed}">${menuIcon}</button><h1>${TITLES[view]}</h1>${tabs}</header>
-        ${view === 'bookings' ? bookingsView(tab) : view === 'messages' ? messagesView(tab) : availabilityView()}
+        ${view === 'bookings' ? bookingsView(tab) : view === 'calendar' ? calendarView(tab) : view === 'messages' ? messagesView(tab) : availabilityView()}
       </main></div>`;
   }
 
@@ -196,6 +197,52 @@
           <div class="field"><label for="admin-note">Δική σας σημείωση</label><textarea id="admin-note" rows="3" maxlength="1000" data-note="${b.id}">${esc(b.admin_note)}</textarea><span class="hint" id="note-state">Τη βλέπετε μόνο εσείς. Αποθηκεύεται μόνη της όταν βγείτε από το πεδίο.</span></div>
           <details class="more"><summary>Περισσότερες ενέργειες</summary><div><button type="button" class="btn danger" data-act="delete">Οριστική διαγραφή…</button></div></details>`;
       }, empty);
+  }
+
+  // ---- Calendar: one month, bookings per day ----
+  let calDay = '';
+  const shiftMonth = (month, delta) => { const d = new Date(`${month}-01T12:00:00Z`); d.setUTCMonth(d.getUTCMonth() + delta); return d.toISOString().slice(0, 7); };
+  const bookingTab = b => b.status === 'pending' ? 'pending' : (b.status === 'confirmed' && b.slot_date >= todayAthens() ? 'upcoming' : 'archive');
+
+  function calendarView(month) {
+    if (failed.bookings) return loadError('bookings');
+    if (!data.bookings) return `<div class="panel">${skeleton}</div>`;
+    const today = todayAthens();
+    if (!calDay || calDay.slice(0, 7) !== month) calDay = today.slice(0, 7) === month ? today : `${month}-01`;
+    const byDay = {};
+    data.bookings.filter(b => b.status === 'pending' || b.status === 'confirmed')
+      .sort((a, b) => a.slot_time.localeCompare(b.slot_time))
+      .forEach(b => { (byDay[b.slot_date] = byDay[b.slot_date] || []).push(b); });
+    const closedDays = new Set((data.blocks || []).filter(b => !b.slot_time).map(b => b.slot_date));
+    const first = new Date(`${month}-01T12:00:00Z`);
+    const dayCount = new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + 1, 0)).getUTCDate();
+    let cells = '<span class="cal-pad"></span>'.repeat((first.getUTCDay() + 6) % 7);
+    for (let day = 1; day <= dayCount; day++) {
+      const key = `${month}-${pad(day)}`, list = byDay[key] || [], waiting = list.filter(b => b.status === 'pending').length;
+      const label = `${longDate(key)}: ${list.length ? `${list.length} ραντεβού${waiting ? `, ${waiting} σε αναμονή` : ''}` : 'κανένα ραντεβού'}${closedDays.has(key) ? ', κλειστή ημέρα' : ''}`;
+      cells += `<button type="button" class="cal-cell" data-act="day" data-date="${key}" aria-label="${esc(label)}" aria-pressed="${key === calDay}" ${key === today ? 'aria-current="date"' : ''}>
+        <span class="cal-top"><span class="num">${day}</span>${list.length ? `<span class="cal-count">${list.length}</span>` : ''}</span>
+        ${closedDays.has(key) ? '<span class="cal-closed">Κλειστή</span>' : ''}
+        ${list.slice(0, 3).map(b => `<span class="chip ${b.status}">${esc(b.slot_time)} ${esc(b.name)}</span>`).join('')}
+        ${list.length > 3 ? `<span class="cal-more">+${list.length - 3} ακόμη</span>` : ''}
+      </button>`;
+    }
+    const dayList = byDay[calDay] || [];
+    const dayBlocks = (data.blocks || []).filter(b => b.slot_date === calDay);
+    const monthName = new Intl.DateTimeFormat('el-GR', { timeZone: 'UTC', month: 'long', year: 'numeric' }).format(first);
+    return `<div class="cal">
+      <section class="panel" aria-label="Μήνας">
+        <div class="cal-head"><h2>${esc(monthName)}</h2><a class="btn" href="#calendar/${shiftMonth(month, -1)}" aria-label="Προηγούμενος μήνας">‹</a><button type="button" class="btn" data-act="today">Σήμερα</button><a class="btn" href="#calendar/${shiftMonth(month, 1)}" aria-label="Επόμενος μήνας">›</a></div>
+        <div class="cal-dow" aria-hidden="true">${['Δευ', 'Τρί', 'Τετ', 'Πέμ', 'Παρ', 'Σάβ', 'Κυρ'].map(d => `<span>${d}</span>`).join('')}</div>
+        <div class="cal-grid">${cells}</div>
+        <p class="cal-legend"><span class="chip confirmed">Επιβεβαιωμένο</span><span class="chip pending">Σε αναμονή</span></p>
+      </section>
+      <section class="panel cal-day" aria-live="polite" aria-label="Ραντεβού ημέρας">
+        <div class="cal-head"><h2>${esc(longDate(calDay))}</h2></div>
+        ${dayBlocks.map(b => `<p class="banner" style="margin:0 14px 12px">${b.slot_time ? `Η ώρα ${esc(b.slot_time)} είναι κλειστή` : 'Η ημέρα είναι κλειστή για κρατήσεις'}${b.reason ? `: ${esc(b.reason)}` : '.'}</p>`).join('')}
+        ${dayList.length ? dayList.map(b => `<button type="button" class="row" data-act="open-booking" data-id="${b.id}"><span class="top"><span>${esc(b.slot_time)} · ${esc(b.name)}</span><span class="badge ${b.status}">${STATUS[b.status]}</span></span><span class="sub">${FORMAT[b.format]}${b.phone ? ` · ${esc(b.phone)}` : ''}</span></button>`).join('') : '<p class="empty">Κανένα ραντεβού αυτή την ημέρα.</p>'}
+      </section>
+    </div>`;
   }
 
   function messagesView(tab) {
@@ -330,6 +377,14 @@
       render();
       (matchMedia('(max-width: 860px)').matches ? app.querySelector('.back') : app.querySelector(`[data-id="${target.dataset.id}"]`))?.focus();
       if (message && message.status === 'new') setMessageStatus(message.id, 'read', true);
+    } else if (act === 'day') {
+      calDay = target.dataset.date; render(); app.querySelector(`[data-date="${calDay}"]`)?.focus();
+    } else if (act === 'today') {
+      calDay = todayAthens();
+      if (location.hash === `#calendar/${calDay.slice(0, 7)}`) render(); else location.hash = `#calendar/${calDay.slice(0, 7)}`;
+    } else if (act === 'open-booking') {
+      const booking = data.bookings.find(b => b.id === target.dataset.id);
+      if (booking) { selected.bookings = booking.id; location.hash = `#bookings/${bookingTab(booking)}`; }
     } else if (act === 'back') {
       const id = selected[view]; selected[view] = null; render(); app.querySelector(`[data-id="${id}"]`)?.focus();
     } else if (act === 'status') {
