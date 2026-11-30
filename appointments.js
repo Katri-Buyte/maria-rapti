@@ -229,7 +229,7 @@
         <p class="${problem ? 'request-error' : 'field-help'}" role="status">${problem ? t[problem] : t.reviewHint}</p>
         <div class="request-actions"><button type="button" data-edit ${sending ? 'disabled' : ''}>${t.edit}</button><button type="button" class="button" data-send ${sending ? 'disabled' : ''}>${sending ? t.sending : t.send}</button></div>`;
     }
-    dialog.innerHTML = `<div class="request-heading"><h2 id="request-title">${title}</h2><button type="button" data-close aria-label="${t.close}">×</button></div><p class="request-summary">${esc(summary)}</p>${body}`;
+    dialog.innerHTML = `<div class="request-heading"><h2 id="request-title">${title}</h2><button type="button" data-close aria-label="${t.close}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><p class="request-summary">${esc(summary)}</p>${body}`;
   }
 
   function openRequest() {

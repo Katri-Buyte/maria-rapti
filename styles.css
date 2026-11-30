@@ -21,3 +21,5 @@
 .request-actions>button.button{background:var(--ink);color:#fff;border:0;padding:13px 26px;font-weight:500}.request-actions>button.button:not(:disabled):hover{background:#385b4b}html[data-theme=dark] .request-actions>button.button{background:#c2d5ba;color:#14231e}html[data-theme=dark] .request-actions>button.button:not(:disabled):hover{background:#d7e5ce}.request-actions>button:not(.button):hover{background:var(--sage)}
 /* Contact: details on the left, form on the right. */
 .contact-grid{grid-template-columns:1fr 1.1fr;gap:64px;align-items:start}.contact-grid .contact-details{margin-top:40px;max-width:500px}#contact-form-root{margin-top:0}.contact-form{max-width:none}@media(max-width:1050px){.contact-grid{gap:40px}}@media(max-width:760px){.contact-grid{grid-template-columns:1fr;gap:32px}.contact-grid .contact-details{margin-top:28px}}
+/* Dialog close button: drawn icon, centred. */
+.request-heading button{display:grid;place-items:center;width:40px;height:40px;padding:0;font-size:0;line-height:0}.request-heading button svg{width:16px;height:16px;display:block}.request-heading button:hover{background:var(--sage)}
